@@ -1,0 +1,1360 @@
+:root {
+    /* Funny / Memorable Light Theme */
+    --bg-gradient-start: #ff9a9e;
+    --bg-gradient-end: #fecfef;
+    --primary-color: #ff6b6b;
+    /* Playful Red/Coral */
+    --secondary-color: #4ecdc4;
+    /* Playful Teal */
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    /* Frosted Glass Light */
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --text-color: #2d3436;
+    /* Dark Grey for contrast */
+    --text-muted: #636e72;
+    --font-main: 'Outfit', sans-serif;
+    --card-radius: 30px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    /* Default Background (Login/Signup) - Pastel Pink/Peach */
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    transition: background 1s ease-in-out;
+    /* Smooth transition */
+}
+
+/* Sky Theme (Active when logged in) */
+body.sky-theme {
+    /* Cosmic Galaxy Background (Sun, Moon, Stars vibe) */
+    background-image: url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    /* FIX: 'cover' ensures the image covers the entire screen height/width, fixing white bars on mobile */
+    background-size: cover !important;
+    min-height: 100vh;
+
+    color: white;
+    /* Switch text to white for better contrast on space */
+
+    /* Left-to-right pan: Animate Position */
+    animation: moveSpace 60s linear infinite alternate;
+}
+
+@keyframes moveSpace {
+    0% {
+        background-position: 100% 50%;
+    }
+
+    /* Start shifted left (showing right side) */
+    100% {
+        background-position: 0% 50%;
+    }
+
+    /* Move to right (showing left side) */
+}
+
+/* Adjust card contrast in sky theme */
+/* Adjust card contrast in sky theme */
+body.sky-theme .glass-card {
+    background: transparent;
+    /* Enforce transparent */
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.sky-theme .glass-card h1,
+body.sky-theme .glass-card h2 {
+    color: #00f2ff;
+    /* Cyan title */
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+body.sky-theme .glass-card p {
+    color: #e0e0e0;
+}
+
+/* Canvas Container (Exploding Images) */
+#background-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    /* Above Sun/Stars, Below UI */
+    pointer-events: auto;
+    /* Allow OrbitControls interaction */
+    touch-action: none;
+    /* Prevent browser zoom/scroll on mobile/trackpad */
+}
+
+/* UI Container */
+#ui-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+/* Sections */
+section {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+section.active-section {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hidden-section {
+    display: none;
+}
+
+/* Playful Glass Cards */
+/* Playful Glass Cards - Transparent Update */
+.glass-card {
+    background: transparent;
+    /* "Bilkul transparent" */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    /* Faint border */
+    padding: 3rem;
+    border-radius: var(--card-radius);
+    box-shadow: none;
+    /* Removed shadow for cleaner look or 0 10px 40px rgba(0,0,0,0.1) */
+    width: 420px;
+    text-align: center;
+    animation: bounceFloat 4s ease-in-out infinite;
+}
+
+@keyframes bounceFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.glass-card h1,
+.glass-card h2 {
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    letter-spacing: -1px;
+}
+
+.glass-card p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+input {
+    width: 100%;
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+input:focus {
+    background: #fff;
+    border-color: var(--secondary-color);
+    transform: scale(1.02);
+}
+
+.large-input {
+    width: 100%;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+    background: #ff5252;
+}
+
+.btn-secondary {
+    margin-top: 1rem;
+    background: transparent;
+    border: 2px solid var(--text-muted);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.btn-icon {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    pointer-events: auto;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Logout Button (Top Right) */
+.btn-logout {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    z-index: 100;
+    /* Above everything */
+    pointer-events: auto;
+}
+
+.btn-logout:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    background: #fff0f0;
+    /* Slight tint */
+}
+
+.hidden-ui {
+    display: none;
+}
+
+/* Links */
+.form-footer {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-footer a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.form-footer a:hover {
+    color: var(--primary-color);
+}
+
+/* Image Popup */
+.hidden-modal {
+    visibility: hidden;
+    opacity: 0;
+}
+
+#image-popup,
+#memories-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.9);
+    /* Light background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    pointer-events: auto;
+    transition: opacity 0.3s ease;
+}
+
+.popup-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#popup-img {
+    max-width: 100%;
+    max-height: 80vh;
+    border: 5px solid white;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+#close-popup {
+    position: absolute;
+    top: -50px;
+    right: -20px;
+    color: var(--text-color);
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 45px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#close-popup:hover {
+    transform: rotate(90deg);
+    color: var(--primary-color);
+}
+
+/* Twinkling Star */
+/* Twinkling Star (Subtle Spherical Glow) */
+.twinkle-star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    /* Perfect circle */
+    /* Increased glow - brighter */
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    z-index: 2;
+    /* Layer: Solar System(1) < Stars(2) < Canvas(3) */
+    opacity: 0;
+    /* Random duration set by JS, default 3s */
+    animation: flashStar var(--duration, 3s) ease-in-out forwards;
+}
+
+/* --- Orbital Solar System --- */
+#solar-system-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    z-index: 1;
+    /* Behind Planets (2) */
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+#sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    /* Reduced from 120px */
+    height: 60px;
+    background: radial-gradient(circle, #f9d71c, #e6ac00);
+    border-radius: 50%;
+    box-shadow: 0 0 40px 15px rgba(255, 200, 0, 0.6);
+    /* Reduced glow */
+    z-index: 2;
+}
+
+.orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    /* Visible orbit path */
+    animation: orbitSpin linear infinite;
+}
+
+.planet {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+    z-index: 3;
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset -4px -4px 10px rgba(0, 0, 0, 0.8);
+    /* Self Rotation */
+    animation: selfSpin 20s linear infinite;
+}
+
+@keyframes orbitSpin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+        /* Counter-Clockwise (Right-to-Left at top) */
+    }
+}
+
+@keyframes selfSpin {
+    from {
+        transform: translate(50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(50%, -50%) rotate(-360deg);
+        /* Counter-Clockwise (Right-to-Left) */
+    }
+}
+
+/* Mercury */
+.planet-mercury {
+    background-image: url('https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* Venus */
+.planet-venus {
+    background-image: url('https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* Earth */
+.planet-earth {
+    background-image: url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* Mars */
+.planet-mars {
+    background-image: url('https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* Jupiter */
+.planet-jupiter {
+    background-image: url('https://images.unsplash.com/photo-1614732118584-591577ae9ba3?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* Saturn (Updated Image) */
+.planet-saturn {
+    background-image: url('https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* Uranus */
+.planet-uranus {
+    background-image: url('https://images.unsplash.com/photo-1614732484003-ef9881555dc3?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* Neptune */
+.planet-neptune {
+    background-image: url('https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+/* --- Moon (For Earth) --- */
+.moon-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    /* Orbit diameter relative to Earth (26px) */
+    height: 60px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: moonSpin 6s linear infinite;
+    /* Orbits Earth */
+    z-index: 1;
+    /* Behind Earth (handled by 3d transform usually, but z-index works if flat) */
+}
+
+.moon {
+    position: absolute;
+    top: 50%;
+    right: -3px;
+    /* On the ring edge */
+    width: 8px;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    transform: translateY(-50%);
+}
+
+@keyframes moonSpin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Remove linear beams */
+.twinkle-star::before,
+.twinkle-star::after {
+    display: none;
+    content: none;
+}
+
+@keyframes flashStar {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 1;
+        /* Peak opacity 1.0 (Fully visible) */
+    }
+
+    100% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Memories List Items */
+.memory-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.memory-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--secondary-color);
+}
+
+.memory-date {
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+#memories-modal .glass-card {
+    background: rgba(20, 20, 30, 0.95) !important;
+    /* Dark background for readability */
+    border: 1px solid #444;
+}
+
+.btn-delete-memory {
+    background: transparent;
+    border: none;
+    color: #ff6b6b;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0 10px;
+    margin-left: 10px;
+    transition: transform 0.2s;
+}
+
+.btn-delete-memory:hover {
+    transform: scale(1.2);
+    color: #ff0000;
+}
+
+/* ===== LOADING OVERLAY ===== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(10, 10, 30, 0.95), rgba(20, 20, 50, 0.95));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+}
+
+.loading-container {
+    text-align: center;
+    padding: 40px;
+}
+
+.loading-globe {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 30px;
+}
+
+.globe-ring {
+    position: absolute;
+    border: 3px solid;
+    border-radius: 50%;
+    animation: spin 3s linear infinite;
+}
+
+.ring-1 {
+    width: 150px;
+    height: 150px;
+    border-color: #4ecdc4 transparent transparent transparent;
+    animation-duration: 2s;
+}
+
+.ring-2 {
+    width: 120px;
+    height: 120px;
+    top: 15px;
+    left: 15px;
+    border-color: transparent #ff6b6b transparent transparent;
+    animation-duration: 3s;
+    animation-direction: reverse;
+}
+
+.ring-3 {
+    width: 90px;
+    height: 90px;
+    top: 30px;
+    left: 30px;
+    border-color: transparent transparent #ffd93d transparent;
+    animation-duration: 2.5s;
+}
+
+.loading-core {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    top: 45px;
+    left: 45px;
+    background: radial-gradient(circle, #ffffff, #4ecdc4);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(78, 205, 196, 0.8);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.loading-title {
+    font-size: 2em;
+    font-weight: 700;
+    background: linear-gradient(90deg, #4ecdc4, #ff6b6b, #ffd93d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+
+    0%,
+    100% {
+        filter: hue-rotate(0deg);
+    }
+
+    50% {
+        filter: hue-rotate(30deg);
+    }
+}
+
+.loading-text {
+    font-size: 1.2em;
+    color: #ffffff;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+.loading-bar-container {
+    width: 300px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin: 0 auto 20px;
+    overflow: hidden;
+}
+
+.loading-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+    border-radius: 10px;
+    width: 0%;
+    animation: loading-progress 3s ease-in-out infinite;
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION (Up to 768px)
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* 1. Body & Background */
+    body {
+        /* Ensure background covers without scroll on mobile */
+        background-attachment: scroll !important;
+    }
+
+    /* 2. Glass Cards (Login, Signup, Home) */
+    .glass-card {
+        width: 90% !important;
+        margin: 0 auto;
+        padding: 1.5rem 1.5rem;
+        /* Reduced padding */
+        max-height: 90vh;
+        overflow-y: auto;
+        /* Allow scrolling if content is tall */
+    }
+
+    .glass-card h1,
+    .glass-card h2 {
+        font-size: 1.8rem;
+        /* Smaller titles */
+    }
+
+    .glass-card p {
+        font-size: 0.9rem;
+    }
+
+    /* 3. Inputs & Buttons */
+    input {
+        padding: 12px 20px;
+        font-size: 16px;
+        /* Prevent IOS zoom on focus */
+    }
+
+    .btn-primary {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .button-row {
+        flex-direction: column;
+        /* Stack buttons */
+        gap: 10px !important;
+    }
+
+    .btn-secondary {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    /* 4. Top Buttons (Logout, Save) */
+    .btn-logout {
+        top: 20px;
+        right: 20px;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+
+    .btn-icon {
+        top: 20px;
+        left: 20px;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+
+    /* 5. Back Button (Top Center or Left) */
+    .btn-back-top {
+        top: 20px;
+        left: 20px;
+        padding: 8px 15px;
+    }
+
+    /* 6. Image Popup */
+    .popup-content {
+        width: 95%;
+        max-width: 95%;
+    }
+
+    #popup-img {
+        max-height: 60vh;
+        /* Leave room for close button */
+        border-width: 3px;
+    }
+
+    #close-popup {
+        top: -45px;
+        right: 0;
+        /* Align with right edge */
+        width: 40px;
+        height: 40px;
+        line-height: 35px;
+        font-size: 2rem;
+    }
+
+    /* 7. Loading Screen */
+    .loading-globe {
+        width: 100px;
+        height: 100px;
+    }
+
+    .ring-1 {
+        width: 100px;
+        height: 100px;
+    }
+
+    .ring-2 {
+        width: 80px;
+        height: 80px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .ring-3 {
+        width: 60px;
+        height: 60px;
+        top: 20px;
+        left: 20px;
+    }
+
+    .loading-core {
+        width: 40px;
+        height: 40px;
+        top: 30px;
+        left: 30px;
+    }
+
+    .loading-title {
+        font-size: 1.5rem;
+    }
+
+    .loading-bar-container {
+        width: 80%;
+    }
+}
+
+@keyframes loading-progress {
+    0% {
+        width: 0%;
+    }
+
+    50% {
+        width: 70%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+.loading-tip {
+    font-size: 0.95em;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+/* Back Button Top Positioning */
+.btn-back-top {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    z-index: 10000;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2d3436;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-back-top:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 1);
+}
+
+
+.loading-container {
+    text-align: center;
+    padding: 40px;
+
+}
+
+.loading-globe {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 30px;
+
+}
+
+.globe-ring {
+    position: absolute;
+    border: 3px solid;
+    border-radius: 50%;
+    animation: spin 3s linear infinite;
+
+}
+
+.ring-1 {
+    width: 150px;
+    height: 150px;
+    border-color: #4ecdc4 transparent transparent transparent;
+    animation-duration: 2s;
+
+}
+
+.ring-2 {
+    width: 120px;
+    height: 120px;
+    top: 15px;
+    left: 15px;
+    border-color: transparent #ff6b6b transparent transparent;
+    animation-duration: 3s;
+    animation-direction: reverse;
+
+}
+
+.ring-3 {
+    width: 90px;
+    height: 90px;
+    top: 30px;
+    left: 30px;
+    border-color: transparent transparent #ffd93d transparent;
+    animation-duration: 2.5s;
+
+}
+
+.loading-core {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    top: 45px;
+    left: 45px;
+    background: radial-gradient(circle, #ffffff, #4ecdc4);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(78, 205, 196, 0.8);
+    animation: pulse 2s ease-in-out infinite;
+
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+
+    }
+
+    100% {
+        transform: rotate(360deg);
+
+    }
+
+
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+
+    }
+
+
+}
+
+.loading-title {
+    font-size: 2em;
+    font-weight: 700;
+    background: linear-gradient(90deg, #4ecdc4, #ff6b6b, #ffd93d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    animation: gradient-shift 3s ease infinite;
+
+}
+
+@keyframes gradient-shift {
+
+    0%,
+    100% {
+        filter: hue-rotate(0deg);
+
+    }
+
+    50% {
+        filter: hue-rotate(30deg);
+
+    }
+
+
+}
+
+.loading-text {
+    font-size: 1.2em;
+    color: #ffffff;
+    margin-bottom: 25px;
+    opacity: 0.9;
+
+}
+
+.loading-bar-container {
+    width: 300px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin: 0 auto 20px;
+    overflow: hidden;
+
+}
+
+.loading-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+    border-radius: 10px;
+    width: 0%;
+    animation: loading-progress 3s ease-in-out infinite;
+
+}
+
+@keyframes loading-progress {
+    0% {
+        width: 0%;
+
+    }
+
+    50% {
+        width: 70%;
+
+    }
+
+    100% {
+        width: 100%;
+
+    }
+
+
+}
+
+.loading-tip {
+    font-size: 0.95em;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+
+}
+
+/* Back Button Top Positioning */
+.btn-back-top {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    z-index: 10000;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2d3436;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+
+}
+
+.btn-back-top:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 1);
+
+}
+
+
+
+/* ===== CRITICAL FIX: Back Button Top-Left Positioning ===== */
+#back-btn {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    z-index: 99999 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #2d3436 !important;
+    border: 2px solid rgba(78, 205, 196, 0.6) !important;
+    padding: 14px 28px !important;
+    border-radius: 50px !important;
+    font-size: 1.05em !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    backdrop-filter: blur(15px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.3s ease !important;
+    transform: none !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+}
+
+/* User Guide Popup Styles */
+.user-guide-btn {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+.user-guide-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.guide-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.guide-popup {
+    background: #ffffff;
+    width: 90%;
+    max-width: 520px;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    overflow-y: auto;
+    max-height: 90vh;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.guide-popup h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+}
+
+.guide-popup p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.guide-popup strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f0f0f0;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.close-btn:hover {
+    background: #e0e0e0;
+}
+
+#back-btn:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 12px 35px rgba(78, 205, 196, 0.5) !important;
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: rgba(78, 205, 196, 0.9) !important;
+}
+
+/* Make sure btn-back-top class doesn't conflict */
+.btn-back-top {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+}
+
+/* User Guide Button */
+.btn-guide {
+    position: fixed;
+    top: 20px;
+    right: 120px;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+}
+
+.btn-guide:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(138, 43, 226, 0.5);
+}
+
+@media (max-width: 768px) {
+    .btn-guide {
+        top: 70px;
+        right: 20px;
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}

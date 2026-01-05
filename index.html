@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Photo Globe Visualizer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Three.js removed (Using 2D Canvas) -->
+</head>
+
+<body>
+
+    <!-- Background (Starfield/Cosmic) -->
+    <div id="background-canvas"></div>
+
+    <!-- UI Container -->
+    <div id="ui-container">
+
+        <!-- Login Section -->
+        <section id="login-section" class="active-section">
+            <div class="glass-card login-card">
+                <h1>Welcome Back</h1>
+                <p>Enter the cosmos of your memories.</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Log In</button>
+                    <div class="form-footer">
+                        <a href="#" id="show-signup">Sign Up</a> | <a href="#" id="show-forgot">Forgot Password?</a>
+                    </div>
+                    <button type="button" id="openGuide" class="user-guide-btn">📖 User Guide</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Signup Section -->
+        <section id="signup-section" class="hidden-section">
+            <div class="glass-card login-card">
+                <h1>Join the Universe</h1>
+                <p>Start your journey.</p>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="signup-password" placeholder="Create Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                    <div class="form-footer">
+                        <a href="#" id="show-login">Already have an account? Log In</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Main Home (Paste Link) -->
+        <section id="home-section" class="hidden-section">
+            <button id="logout-btn" class="btn-logout">
+                Logout
+            </button>
+            <div class="glass-card home-card">
+                <h2>Visualize Your Memories</h2>
+                <p>Paste your Google Photos link below to generate the Memory Globe.</p>
+                <div class="input-group large-input">
+                    <input type="text" id="photo-link" placeholder="Paste Google Photos Link...">
+                </div>
+                <div class="button-row" style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button id="generate-btn" class="btn-primary">Generate Globe</button>
+                </div>
+                <div class="button-row" style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                    <button id="show-memories-btn" class="btn-secondary">Saved Memories</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popup Modal for Image -->
+        <div id="image-popup" class="hidden-modal">
+            <div class="popup-content">
+                <span id="close-popup">&times;</span>
+                <img id="popup-img" src="" alt="Memory">
+                <button id="download-btn" class="btn-primary" style="margin-top: 10px;">Download Image</button>
+            </div>
+        </div>
+
+        <!-- Memories List Modal -->
+        <div id="memories-modal" class="hidden-modal">
+            <div class="glass-card" style="max-height: 80vh; overflow-y: auto; width: 500px; position: relative;">
+                <span id="close-memories"
+                    style="position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer;">&times;</span>
+                <h2>Your Time Capsules</h2>
+                <div id="memories-list" style="margin-top: 20px; text-align: left;">
+                    <!-- Items go here -->
+                    <p style="text-align:center; color: #ccc;">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button (Top of Screen) -->
+        <button id="back-btn" class="hidden-ui btn-back-top">
+            &#8592; Back
+        </button>
+
+        <!-- Startup Loading Overlay (For Refresh) -->
+        <div id="startup-loading" class="loading-overlay hidden-modal">
+            <div class="loading-container">
+                <div class="loading-globe">
+                    <div class="globe-ring ring-1"></div>
+                    <div class="globe-ring ring-2"></div>
+                    <div class="globe-ring ring-3"></div>
+                    <div class="loading-core"></div>
+                </div>
+                <h2 class="loading-title">Initializing Universe</h2>
+                <p class="loading-text">Reconnecting to your timeline...</p>
+            </div>
+        </div>
+
+        <!-- Beautiful Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay hidden-modal">
+            <div class="loading-container">
+                <div class="loading-globe">
+                    <div class="globe-ring ring-1"></div>
+                    <div class="globe-ring ring-2"></div>
+                    <div class="globe-ring ring-3"></div>
+                    <div class="loading-core"></div>
+                </div>
+                <h2 class="loading-title">Creating Your Memory Globe</h2>
+                <p class="loading-text" id="loading-status">Extracting photos...</p>
+                <div class="loading-bar-container">
+                    <div class="loading-bar" id="loading-bar"></div>
+                </div>
+                <p class="loading-tip">Tip: Drag to rotate • Scroll to zoom • Click images to expand</p>
+            </div>
+        </div>
+
+        <button id="save-memory-btn" class="hidden-ui btn-icon" style="top: 90px;">
+            &#10084; Save Memory
+        </button>
+
+    </div>
+
+    <!-- User Guide Popup -->
+    <div id="userGuideOverlay" class="guide-overlay">
+        <div class="guide-popup">
+            <button class="close-btn" id="closeGuide">✕</button>
+            <h2>📖 User Guide</h2>
+            <p>इस application को सही तरीके से use करने के लिए, user को सबसे पहले <strong>Google Photos</strong> में जाना
+                होगा।</p>
+            <p>वहाँ से कम से कम <strong>300 images</strong> select करें और उनका link या input data इस application के दिए
+                गए <strong>input box</strong> में paste करें।</p>
+            <p>इसके बाद <strong>Generate</strong> button पर click करें। Generate करते ही आपकी सभी memories का एक
+                <strong>3D globe</strong> बन जाएगा।</p>
+            <p>इस globe को आप अपनी मर्ज़ी से <strong>zoom</strong> कर सकते हैं, <strong>rotate</strong> कर सकते हैं और
+                किसी भी memory पर focus कर सकते हैं।</p>
+            <p>User अपनी memories को बाद में देखने के लिए <strong>save</strong> भी कर सकता है।</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Type 'module' is important for utilizing ES6 imports for Firebase -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/visualizer.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>
